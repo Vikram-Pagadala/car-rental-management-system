@@ -1,0 +1,1 @@
+{"name":"axletrack-car-rental-management-system","version":"1.0.0","description":"Static rental fleet administration with sample records","type":"module","private":true,"scripts":{"test":"node --test"},"engines":{"node":">=20"},"license":"MIT"}
