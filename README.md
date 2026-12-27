@@ -81,3 +81,8 @@ No server, accounts, shared state, secure storage, real-time reservations or pro
 Share feedback and feature ideas in [Discussions](https://github.com/Vikram-Pagadala/car-rental-management-system/discussions). Report genuine reproducible defects in [Issues](https://github.com/Vikram-Pagadala/car-rental-management-system/issues) using sample inputs only.
 
 Fork the repository and submit focused improvements. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Licensed under [MIT](LICENSE).
+
+
+## Workspace access and appointments
+
+The home page uses a shared public sample account: `admin@axletrack.com` / `Admin#3696`. This is a browser-local interface, **not authentication**. No sensitive or personal information should be entered. Open the workspace to see responsive dashboards, workflow shortcuts and the appointment calendar. Choose a service, location, future date and time; duplicate scheduled slots at the same location are rejected. The map illustrates sample zones and selecting a zone fills the appointment location. Complete eligible appointments or cancel pending ones. Records remain in local browser storage; no provider is contacted. Sign out returns to the home page; Reset restores the sample records and calendar. Maps are schematic, not navigable addresses.
