@@ -27,6 +27,37 @@ test('half-open date validation, overlaps, reservation edit and cancel',()=>{
  assert.equal(s.rentals.at(-1).end,M.addDays(start,2));
  s=M.cancelRental(s,r.id);assert.equal(M.available(s,r.vehicleId,start,end),true);
 });
+test('reservation endpoints allow touching but not one shared calendar day',()=>{
+ const vehicleId='VH-104',today=M.today(),day=n=>M.addDays(today,n);
+ const input={vehicleId,customer:'Demo Renter Boundary',start:day(4),end:day(7)};
+ const state=M.saveRental(M.seed(),input);
+ for(const [from,to,free,reason] of [
+  [2,4,true,'return at existing pickup'],
+  [7,9,true,'pickup at existing return'],
+  [2,5,false,'overlap only the first day'],
+  [6,9,false,'overlap only the last day'],
+ ]){
+  const start=day(from),end=day(to);
+  assert.equal(M.available(state,vehicleId,start,end),free,reason);
+  const reserve=()=>M.saveRental(state,{...input,start,end});
+  if(free)assert.doesNotThrow(reserve,reason);
+  else assert.throws(reserve,/overlap/,reason);
+ }
+ const cancelled=M.cancelRental(state,state.rentals.at(-1).id);
+ assert.equal(M.available(cancelled,vehicleId,day(4),day(7)),true);
+});
+test('outstanding custody blocks later reservations until return',()=>{
+ const state=M.seed(),r=state.rentals.find(row=>row.status==='Checked out');
+ const today=M.today(),start=M.addDays(today,2),end=M.addDays(today,3);
+ r.start=M.addDays(today,-3);
+ r.end=M.addDays(today,-1);
+ const input={vehicleId:r.vehicleId,customer:'Demo Renter Later',start,end};
+ assert.equal(M.available(state,r.vehicleId,start,end),false);
+ assert.throws(()=>M.saveRental(state,input),/unavailable/);
+ const returned=M.returnRental(state,r.id,r.outOdo,'Condition recorded');
+ assert.equal(M.available(returned,r.vehicleId,start,end),true);
+ assert.doesNotThrow(()=>M.saveRental(returned,input));
+});
 test('checkout and return update mileage and hold review-needed vehicles',()=>{
  let s=M.seed();const v=s.vehicles[3];
  s=M.saveRental(s,{vehicleId:v.id,customer:'Demo Renter Test',start:M.today(),end:M.addDays(M.today(),1)});const r=s.rentals.at(-1);
