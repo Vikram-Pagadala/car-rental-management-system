@@ -18,7 +18,7 @@ function date(v,label='date'){need(isDate(v),'Choose a valid '+label+'.');return
 const offset=n=>addDays(today(),n);
 const getVehicle=(s,id)=>s.vehicles.find(v=>v.id===id);
 const getRental=(s,id)=>s.rentals.find(v=>v.id===id);
-const money=v=>{need(integer(v,0,100000000),'Use a nonnegative whole-cent demo cost.');return Number(v)};
+const money=v=>{need(integer(v,0,100000000),'Use a nonnegative whole-paise INR cost.');return Number(v)};
 function history(s,action,detail){s.activity.unshift({id:'EV-'+s.nextActivity++,date:today(),action,detail});return s}
 export function seed(){
  const vehicles=Array.from({length:6},(_,i)=>({id:'VH-'+(101+i),label:'Demo Vehicle '+String(i+1).padStart(2,'0'),type:VEHICLE_TYPES[i%4],fuel:FUEL[i%4],modelYear:2022+i%3,odometer:22000+i*1365,keyTag:'DEMO-KEY-'+(101+i),condition:i===5?'Review needed':'Condition recorded',status:i===5?'Unavailable':'Available',nextServiceDate:offset(i===2?4:60+i*7),nextServiceOdo:30000+i*1365}));
