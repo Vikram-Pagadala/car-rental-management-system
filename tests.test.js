@@ -65,7 +65,7 @@ test('storage round-trip and denied storage fallback',()=>{
 test('app imports and renders all eleven views with minimal DOM contract',async()=>{
  const elements=new Map(),events={};function el(id){if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',addEventListener(){},setAttribute(){},removeAttribute(){}});return elements.get(id)}
  globalThis.document={getElementById:el,querySelectorAll:()=>[]};globalThis.location={hash:'#overview'};globalThis.window={localStorage:{getItem:()=>null,setItem(){}},addEventListener:(k,f)=>events[k]=f,scrollTo(){}};
- try{await import('./app.js');assert.match(el('content').innerHTML,/Ten core workflows/);assert.match(el('content').innerHTML,/Rental lifecycle/);assert.match(el('content').innerHTML,/Share ideas in Discussions/);assert.match(el('content').innerHTML,/hero.svg/);
+ try{await import('./report-tools.js');await import('./app.js');assert.match(el('content').innerHTML,/Ten core workflows/);assert.match(el('content').innerHTML,/Rental lifecycle/);assert.match(el('content').innerHTML,/Share ideas in Discussions/);assert.match(el('content').innerHTML,/hero.svg/);
  for(const [view,expected] of Object.entries({fleet:'Fleet registry',availability:'Fleet calendar',rentals:'Rental history',returns:'Custody workflow',inspections:'Checklist records',maintenance:'Service record history',tires:'Installation and replacement history',defects:'Review log',reports:'Fleet operating summary',activity:'Action log'})){location.hash='#'+view;events.hashchange();assert.match(el('content').innerHTML,new RegExp(expected));}
  }finally{delete globalThis.document;delete globalThis.location;delete globalThis.window}
 });
@@ -125,3 +125,5 @@ test('dashboard charts count current records and recorded costs',()=>{
  const next=M.dashboardData(s);assert.equal(next.costs.find(x=>x.label==='Incident records').value,5000);
  assert.equal(next.fleet.find(x=>x.label==='Record hold / due').value,d.fleet.find(x=>x.label==='Record hold / due').value+1);
 });
+
+test('report helper filters inclusive dates and prevents CSV injection',()=>{const R=globalThis.PortfolioReports;assert.equal(R.range([['2026-12-01'],['2026-12-31'],['2027-01-01']],0,'2026-12-01','2026-12-31').length,2);assert.equal(R.range([['2026-12-01']],0,'2027-01-01','2027-01-31').length,0);assert.throws(()=>R.range([],0,'2026-12-31','2026-12-01'),/From must/);assert.match(R.csv(['A'],[['=1+1']]),/\x27=1\+1/);});
