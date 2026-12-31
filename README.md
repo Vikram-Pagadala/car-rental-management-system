@@ -18,7 +18,7 @@ A responsive, open-source **sample fleet administration demo** designed for GitH
 | Preventive records | Record workshop visits, sample costs, externally supplied target dates/mileage and due indicators |
 | Tire records | Track sample position and spec labels, installation dates and mileage; replace current entries and retain prior installation history |
 | Incidents and defects | Record categorized administrative holds/costs and professional review completion; closing a hold does not automatically restore availability |
-| Reports | Filter returned rentals and recorded distance by date, summarize demo workshop/tire/incident cents, download aggregate CSV locally |
+| Reports | Filter returned rentals and recorded distance by date, summarize workshop/tire/incident costs in INR; downloadable CSV uses integer paise (100 paise = ₹1). Underlying legacy model field names ending in `Cents` retain integer paise values for compatibility |
 | Activity history | Review recent local change records and reset all synthetic data |
 
 The calendar uses half-open date intervals: pickup date inclusive and expected return date exclusive. Actual checkout requires that any prior checkout has returned and no record hold is present. An overdue checked-out record blocks further availability. This demonstration is **not** a safety system and dates/mileage targets are illustrative user-entered records, not prescribed maintenance intervals.
