@@ -28,6 +28,22 @@ A seven-day calendar shows free, reserved, or unavailable vehicle windows. Picku
 
 **Try it:** Pick a pickup date and a later return date. Choose an available vehicle to reserve.
 
+For contributors: the model treats a reservation as **[pickup, return)**.
+For example, reserve one available Demo Vehicle from May 4 to May 7.
+It occupies May 4, 5 and 6. For that same vehicle in the same year:
+
+| Requested pickup → return | Result | Why |
+| --- | --- | --- |
+| May 2 → May 4 | Free | Ends at pickup |
+| May 7 → May 9 | Free | Starts at return |
+| May 2 → May 5 | Blocked | Shares May 4 |
+| May 6 → May 9 | Blocked | Shares May 6 |
+
+Cancelling the reservation frees its window. A vehicle still checked out
+on or after its expected return date blocks even later, non-overlapping
+windows until the return is recorded. Run `npm test` to check both rules
+with synthetic records and dates relative to today.
+
 ### 4. Manage reservations and custody
 
 Create, edit or cancel a reservation from the rental desk. The check-out and return view records custody, mileage and condition. Record holds prevent checkout; this does not establish mechanical safety.
